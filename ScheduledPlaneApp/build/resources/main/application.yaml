@@ -1,0 +1,22 @@
+spring:
+  application:
+    name: scheduledplaneapp
+  datasource:
+    url: jdbc:postgresql://localhost:5432/quartzdb
+    username: quartzuser
+    password: quartzpass
+    driver-class-name: org.postgresql.Driver
+
+    quartz:
+      job-store-type: jdbc
+      jdbc:
+        initialize-schema: never
+        continue-on-error: false
+      properties:
+        org:
+          quartz:
+            jobStore:
+              driverDelegateClass: org.quartz.impl.jdbcjobstore.PostgreSQLDelegate
+              tablePrefix: QRTZ_
+server:
+  port: 9090

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Scheduler Registration</title>
+</head>
+<body>
+<h1>Registering Job...</h1>
+<pre id="status">Waiting...</pre>
+
+<script>
+    async function createJob() {
+        const payload = {
+            jobName: "job5",
+            jobGroup: "group1",
+            jobDescription: "remind my app to print every 10 seconds",
+            jobType: "rest",
+            jobScheduleType: "recurring",
+            jobData: {"test":"value"},
+            startAfterUnitType: "second",
+            startAfter: "10",
+            endDate:"2026-10-09T01:21:40+08:00",
+            interval:"5",
+            intervalUnitType:"second",
+            triggerRepeatCount:"0",
+            restJobParameters: {
+                "url":"http://localhost:9090/internal/print",
+                "method":"post"
+            }
+        };
+
+        try {
+            const response = await fetch("/api/scheduler/jobs", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(payload)
+            });
+
+            const text = await response.text();
+            document.getElementById("status").innerText =
+                "HTTP " + response.status + "\n\n" + text;
+
+        } catch (error) {
+            document.getElementById("status").innerText =
+                "Error: " + error;
+        }
+    }
+
+    // Automatically create job when page loads
+    window.onload = createJob;
+</script>
+</body>
+</html>
